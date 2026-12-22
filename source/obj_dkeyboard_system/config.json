@@ -4,5 +4,8 @@
 		"create_new": true
 	},
 	"gml_Object_obj_dkeyboard_system_Step_1.gml": {},
-	"commands/gml_GlobalScript_dkeyboard_shortcuts.gml": {}
+	"gml_Object_obj_dkeyboard_system_Other_11.gml": {},
+	"gml_Object_obj_dkeyboard_system_Other_12.gml": {},
+	"gml_Object_obj_dkeyboard_system_Other_13.gml": {},
+	"gml_Script_dkb_api.gml": {}
 }

@@ -1,6 +1,3 @@
 {
-	"debug_fullheal.gml": {
-		"mode": "replace",
-		"gml_name": "gml_GlobalScript_scr_debug_fullheal"
-	}
+	"gml_Script_scr_debug_fullheal.gml": {}
 }

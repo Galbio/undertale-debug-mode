@@ -1,4 +1,4 @@
-dconsole_prefix = "[" + global.truename + "]: ";
+dconsole_prefix = "[" + global.charname + "]: ";
 
 if (!dconsole_active && keyboard_check_pressed(vk_f5) && !dutils_reading_kb())
 {
@@ -14,19 +14,19 @@ if (!dconsole_active)
 
 if (keyboard_check_pressed(vk_escape))
 {
-	deactivate_menu(0);
+	dcs_api("deactivate_menu", 0);
 	exit;
 }
 
 var _old_text = dinput_text;
 dinput_text = dutils_get_kb_text();
 if (dinput_text != _old_text) {
-	reset_blink();
+	dcs_api("reset_blink");
 }
 
 if (mouse_wheel_up() || keyboard_check_pressed(vk_pageup))
 {
-	var _max_scroll = max(0, array_length(dconsole_log) - 1);
+	var _max_scroll = max(0, dconsole_cmd_count - 1);
 	dconsole_scroll = min(dconsole_scroll + 1, _max_scroll);
 }
 
@@ -35,29 +35,29 @@ if (mouse_wheel_down() || keyboard_check_pressed(vk_pagedown))
 
 if (dutils_key_pressed(vk_left) || dutils_key_pressed(vk_right))
 {
-	reset_blink();
+	dcs_api("reset_blink");
 }
 
 if (keyboard_check_pressed(vk_enter))
 {
-	exec_command();
+	dcs_api("exec_command");
 }
 
 var _down = dutils_key_pressed(vk_down);
 var _up = dutils_key_pressed(vk_up);
 if (_up || _down)
 {
-	var _len = array_length(dconsole_history);
+	var _len = dconsole_cmd_count;
 	var _to_add = _down ? 1 : -1;
 	
 	sel_history_count += _to_add;
-	if (sel_history_count < 0 || sel_history_count == _len) {
+	if (sel_history_count < 0 || sel_history_count == (_len + 1)) {
 		sel_history_count -= _to_add;
 	}
 	else {
 		dinput_text = dconsole_history[sel_history_count];
 		dutils_set_kb_text(dinput_text, -1);
-		reset_blink();
+		dcs_api("reset_blink");
 	}
 }
 

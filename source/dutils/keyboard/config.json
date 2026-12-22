@@ -1,0 +1,15 @@
+{
+	"mode": "append",
+	"gml_Script_dutils_clear_key.gml": {},
+	"gml_Script_dutils_cur_kb_key.gml": {},
+	"gml_Script_dutils_get_kb_cursor.gml": {},
+	"gml_Script_dutils_get_kb_selection_range.gml": {},
+	"gml_Script_dutils_get_kb_text.gml": {},
+	"gml_Script_dutils_key_pressed.gml": {},
+	"gml_Script_dutils_press_key.gml": {},
+	"gml_Script_dutils_reading_kb.gml": {},
+	"gml_Script_dutils_set_kb_cursor.gml": {},
+	"gml_Script_dutils_set_kb_text.gml": {},
+	"gml_Script__dutils_set_key.gml": {},
+	"gml_Script_dutils_toggle_kb.gml": {}
+}

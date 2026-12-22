@@ -6,14 +6,11 @@ from .adders import *
 from .csx_builder import *
 from ..config_parser.parse_config_json import parse_config_json 
 
-def parse_folder(folder, chapter):
+def parse_folder(folder):
     update_cwd(folder)
 
     folder_config = parse_config_json(folder, "config.json")
     for keyname, config in folder_config.items():
-        if (chapter not in config['chapters']):
-            continue
-            
         add_csx("\n")
         
         if (config['patchtype'] == "gml"):
@@ -21,11 +18,11 @@ def parse_folder(folder, chapter):
         elif (config['patchtype'] == "csx"):
             add_csx_element(config)
         elif (config['patchtype'] == "directory"):
-            add_dir_element(config, chapter)
+            add_dir_element(config)
 
     update_cwd('..')
 
-def parse_master_folder(chapter):
+def parse_master_folder():
     clear_csx()
     reset_declared_elem()
 
@@ -57,6 +54,6 @@ def parse_master_folder(chapter):
         if (folder.startswith('.')):
             continue
 
-        parse_folder(folder, chapter)
+        parse_folder(folder)
 
     return (get_csx())

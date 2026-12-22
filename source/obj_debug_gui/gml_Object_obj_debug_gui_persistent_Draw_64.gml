@@ -1,4 +1,3 @@
-var fnt = draw_get_font();
 draw_set_font(fnt_comicsans);
 var col = draw_get_color();
 draw_set_halign(fa_right);
@@ -8,4 +7,3 @@ draw_set_color(c_red);
 draw_text_transformed(630, 39, string_hash_to_newline(debugmessage), 0.5, 0.5, 0);
 draw_set_halign(fa_left);
 draw_set_color(col);
-draw_set_font(fnt);

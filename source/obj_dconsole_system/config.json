@@ -4,5 +4,7 @@
 		"create_new": true
 	},
 	"gml_Object_obj_dconsole_system_Step_1.gml": {},
-	"gml_Object_obj_dconsole_system_Draw_64.gml": {}
+	"gml_Object_obj_dconsole_system_Draw_64.gml": {},
+	"gml_Object_obj_dconsole_system_Other_12.gml": {},
+	"gml_Script_dcs_api.gml": {}
 }

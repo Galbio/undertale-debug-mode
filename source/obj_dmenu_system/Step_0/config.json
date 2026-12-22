@@ -1,0 +1,40 @@
+{
+	"mode": "replace",
+	"gml_Script_dmenu_get_curbtn.gml": {},
+
+	"keyboard/gml_Script_dmenu_kb_global_changer.gml": {},
+	"keyboard/gml_Script_dmenu_kb_flag_categories.gml": {},
+	"keyboard/gml_Script_dmenu_handle_kb.gml": {},
+	"keyboard/gml_Script_dmenu_update_keyboard.gml": {},
+	"keyboard/gml_Script_dmenu_kb_warp_options.gml": {},
+	"keyboard/gml_Script_dmenu_get_keyboard_func.gml": {},
+	"keyboard/gml_Script_dmenu_default_kb.gml": {},
+
+	"actions/gml_Script_dmenu_confirm.gml": {},
+	"actions/gml_Script_dmenu_cancel.gml": {},
+	"actions/gml_Script_dmenu_check_misc_keys.gml": {},
+	"actions/keys/gml_Script_dmenu_action_itemtab_keys.gml": {},
+	"actions/keys/gml_Script_dmenu_action_main_menu_keys.gml": {},
+	"actions/keys/gml_Script_dmenu_action_dsaves_keys.gml": {},
+	"actions/gml_Script_dmenu_toggle_category.gml": {},
+	"actions/gml_Script_dmenu_save_history.gml": {},
+
+	"move/gml_Script_dmenu_xmove_common_2d.gml": {},
+	"move/gml_Script_dmenu_ymove_textbox_type.gml": {},
+	"move/gml_Script_dmenu_ymove.gml": {},
+	"move/gml_Script_dmenu_ymove_default_logic.gml": {},
+	"move/gml_Script_dmenu_xmove_default_logic.gml": {},
+	"move/gml_Script_dmenu_get_ymove_callfunc.gml": {},
+	"move/gml_Script_dmenu_xmove.gml": {},
+
+	"move/xmove/gml_Script_dmenu_xmove_flag_misc.gml": {},
+	"move/xmove/gml_Script_dmenu_xmove_dsave_options.gml": {},
+	"move/xmove/gml_Script_dmenu_xmove_fight_menu.gml": {},
+	"move/xmove/gml_Script_dmenu_xmove_warp_options.gml": {},
+	"move/xmove/gml_Script_dmenu_xmove_items.gml": {},
+	"move/gml_Script_dmenu_xmove_textbox_type.gml": {},
+	"move/gml_Script_dmenu_ymove_common_2d.gml": {},
+	"move/gml_Script_dmenu_get_xmove_callfunc.gml": {},
+	"move/gml_Script_dmenu_ymove_common_logic.gml": {},
+	"move/gml_Script_dmenu_xmove_common_logic.gml": {}
+}

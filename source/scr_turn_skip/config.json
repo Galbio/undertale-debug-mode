@@ -1,11 +1,4 @@
 {
 	"mode": "replace",
-	"gml_name": "gml_GlobalScript_scr_turn_skip",
-	"gml_GlobalScript_scr_turn_skip.gml": {
-		"chapters": [-1]
-	},
-	"chap1_scr_turn_skip.gml": {
-		"chapters": [1],
-		"create_new": true
-	}
+	"gml_Script_scr_turn_skip.gml": {}
 }

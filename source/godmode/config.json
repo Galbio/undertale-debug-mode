@@ -1,59 +1,11 @@
 {
-	".godmode_overworld": {
-		"gml_name": "gml_GlobalScript_scr_damage_all_overworld.gml",
+	".godmode": {
+		"gml_name": "gml_Script_scr_damagestandard.gml",
 		"actions": [
 			{
 				"find_replace":{
-					"find": "    if (global.inv < 0)",
-					"replace": "    if (global.dgodmode)\n        exit;\n    if (global.inv < 0)"
-				}
-			}
-		]
-	},
-	".godmode_combat": {
-		"chapters": [-1],
-		"gml_name": "gml_GlobalScript_scr_damage.gml",
-		"actions": [
-			{
-				"find_replace":{
-					"find": "    if (global.inv < 0)",
-					"replace": "    if (global.dgodmode)\n        exit;\n    if (global.inv < 0)"
-				}
-			}
-		]
-	},
-	".godmode_combat_chap1": {
-		"chapters": [1],
-		"gml_name": "gml_GlobalScript_scr_damage.gml",
-		"actions": [
-			{
-				"find_replace":{
-					"find": "    if (global.inv < 0 && debug_inv == 0)",
-					"replace": "    if (global.dgodmode)\n        exit;\n    if (global.inv < 0 && debug_inv == 0)"
-				}
-			}
-		]
-	},
-	".platformer_godmode": {
-		"chapters": [5],
-		"gml_name": "gml_GlobalScript_scr_damage_all_platmode",
-		"actions": [
-			{
-				"find_replace":{
-					"find": "    if (global.inv < 0)",
-					"replace": "    if (global.dgodmode)\n        exit;\n    if (global.inv < 0)"
-				}
-			}
-		]
-	},
-	".platformet_godmode_inf_jumps": {
-		"chapters": [5],
-		"gml_name": "gml_Object_obj_plat_player_Step_0",
-		"actions": [
-			{
-				"find_replace":{
-					"find": "infinite_jumps",
-					"replace": "global.dgodmode"
+					"find": "if (global.invc < 1 && check == 1)",
+					"replace": "if ((global.invc < 1 && check == 1) && !global.dgodmode)"
 				}
 			}
 		]

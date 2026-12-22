@@ -2,12 +2,12 @@ if (!dutils_reading_kb() && keyboard_check_pressed(ord("D")))
 {
 	dmenu_active = !dmenu_active;
 	if (dmenu_state == "")
-		dmenu_state_update_main_menu();
+		script_execute(dmenu_state_update_main_menu);
 	
 	if (dmenu_active)
-		snd_play(snd_egg);
+		snd_play(snd_elecdoor_open);
 	else
-		snd_play(snd_smallswing);
+		snd_play(snd_elecdoor_close);
 
 	global.interact = dmenu_active;
 }
@@ -26,12 +26,12 @@ right_pressed = keyboard_check_pressed(vk_right);
 up_pressed = keyboard_check_pressed(vk_up);
 down_pressed = keyboard_check_pressed(vk_down);
 
-dmenu_get_curbtn();
+script_execute(dmenu_get_curbtn);
 
-dmenu_set_reindex(false);
+script_execute(dmenu_set_reindex, false);
 if (dutils_reading_kb())
 {
-	dmenu_update_keyboard();
+	script_execute(dmenu_update_keyboard);
 }
 
 if (!dutils_reading_kb())
@@ -40,36 +40,35 @@ if (!dutils_reading_kb())
 	var original_x = dhorizontal_index;
 	var original_y = dvertical_index;
 
-	dmenu_check_misc_keys();
-	dmenu_xmove();
-	dmenu_ymove();
+	script_execute(dmenu_check_misc_keys);
+	script_execute(dmenu_xmove);
+	script_execute(dmenu_ymove);
 
 	var changed_x = original_x != dhorizontal_index;
 	var changed_y = original_y != dvertical_index;
 	var changed_page = original_page != dhorizontal_page;
 
 	if (changed_x || changed_y || changed_page)
-		snd_play(snd_menumove);
+		snd_play(snd_movemenu);
 
 	if (dbutton_layout != 2 && (changed_x || changed_page))
-		dmenu_set_reindex(true);
+		script_execute(dmenu_set_reindex, true);
 
-	//dmenuback_update_dhinter();
-
-    if (button1_p())
-		dmenu_confirm();
+	//TODO put vanilla functions
+    if (enter_pressed)
+		script_execute(dmenu_confirm);
     
-    if (button2_p())
-		dmenu_cancel();
+    if (keyboard_check_pressed(vk_shift) || keyboard_check_pressed(ord("X")))
+		script_execute(dmenu_cancel);
 
 	if (dhorizontal_page != original_page)
-		dmenu_set_reindex(true);
+		script_execute(dmenu_set_reindex, true);
 }
 
-if (dmenu_set_reindex() == true)
+if (dmenu_step_reindex == true)
 {
-	dmenu_state_update();
+	script_execute(dmenu_state_update, dmenu_state);
 }
 
-dmenu_fix_start_index();
-dmenu_get_curbtn();
+script_execute(dmenu_fix_start_index);
+script_execute(dmenu_get_curbtn);

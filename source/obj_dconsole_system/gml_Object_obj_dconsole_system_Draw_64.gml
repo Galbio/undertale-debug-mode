@@ -7,7 +7,8 @@ draw_rectangle(0, 0, display_get_gui_width(), dconsole_height, false);
 draw_set_color(c_dkgray);
 draw_set_alpha(1);
 draw_line(0, dconsole_height, display_get_gui_width(), dconsole_height);
-draw_set_font(fnt_dotumche);
+draw_set_font(fnt_maintext);
+draw_set_font(fnt_main);
 var _text_y = dconsole_height - 30;
 
 var _prefix = "> ";
@@ -20,7 +21,7 @@ dutils_draw_kbtext(15 + _prefix_width + 2, _text_y, draw_blink);
 var _max_width = display_get_gui_width() - 30;
 var _line_spacing = string_height("A") + 6;
 var _log_spacing = 10;
-var _history_count = array_length(dconsole_log);
+var _history_count = dconsole_cmd_count;
 var _total_h = 0;
 var _visible_from_top = 0;
 var _available_height = dconsole_height - 40 - 10;

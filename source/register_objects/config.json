@@ -1,5 +1,21 @@
 {
-	"fix_missing_enemies.csx": {},
+	"obj_dsave_json/obj_dsave_json.csx": {},
+	"obj_dsave_json/gml_Object_obj_dsave_json_Create_0.gml": {},
+
+	"obj_dmenu_bt/obj_dmenu_bt.csx": {},
+	"obj_dmenu_bt/gml_Object_obj_dmenu_bt_Create_0.gml": {},
+
+	"dgiver_infos/dgiver_infos.csx": {},
+	"dgiver_infos/gml_Object_dgiver_infos_Create_0.gml": {},
+
+	"drooms_options/drooms_options.csx": {},
+	"drooms_options/gml_Object_drooms_options_Create_0.gml": {},
+
+	"dfight_menu/dfight_menu.csx": {},
+	"dfight_menu/gml_Object_dfight_menu_Create_0.gml": {},
+
+	"dload_options/dload_options.csx": {},
+	"dload_options/gml_Object_dload_options_Create_0.gml": {},
 
 	"end_registering.csx": {}
 }

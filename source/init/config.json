@@ -1,9 +1,20 @@
 {
 	"mode": "append",
+	".keep_debug": {
+		"gml_name": "gml_Script_SCR_GAMESTART",
+		"actions": [
+			{
+				"find_replace": {
+					"find": "global.debug = 0;",
+					"replace": "global.debug = variable_global_exists(\"debug\") ? global.debug : 0"
+				}
+			}
+		]
+	},
 	"call_init": {
-		"gml_name": "gml_Object_obj_initializer2_Create_0"
+		"gml_name": "gml_Script_SCR_GAMESTART"
 	},
 
 	"maps": {},
-	"gml_GlobalScript_dinit_debug_mode.gml": {}
+	"gml_Script_dinit_debug_mode.gml": {}
 }

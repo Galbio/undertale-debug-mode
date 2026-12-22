@@ -1,0 +1,12 @@
+{
+	"mode": "replace",
+	"utils/gml_Script_dmenu_draw_menu_sprite.gml": {},
+	"utils/gml_Script_dmenu_draw_sprite_tags.gml": {},
+	"utils/gml_Script_dmenu_draw_key_helper.gml": {},
+	"utils/gml_Script__dmenu_draw_inputbox.gml": {},
+	"utils/gml_Script_dmenu_draw_text.gml": {},
+
+	"gml_Script_dmenu_draw_state_specific.gml": {},
+	"state_specific/gml_Script_dmenu_draw_main_menu_specific.gml": {},
+	"state_specific/gml_Script_dmenu_draw_items_specific.gml": {}
+}

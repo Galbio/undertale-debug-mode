@@ -1,11 +1,10 @@
-from ..setup import Context, ALL_CHAPTERS
+from ..setup import Context
 
 import os
 import sys
 import json
 
 from .parse_patching_elem import parse_patching_elem
-from .parse_chapter_config import parse_chapter_config
 from ..utils import get_file_pos
 
 def parse_config_json(foldername, json_name):
@@ -24,7 +23,6 @@ def parse_config_json(foldername, json_name):
     defaults = {
         'patchtype': 'gml',
         'keyname': '',
-        'chapters': ALL_CHAPTERS.copy(),
         'mode': 'append',
         'actions': [],
         'create_new': False,
@@ -40,8 +38,6 @@ def parse_config_json(foldername, json_name):
     for opt in optionals:
         if (data.get(opt) is not None):
             defaults[opt] = data[opt]
-    
-    defaults['chapters'] = parse_chapter_config(defaults['chapters'])
     
     for keyname, file_config in data.items():
         to_add = parse_patching_elem(keyname, file_config, defaults)

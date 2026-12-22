@@ -38,7 +38,7 @@ def add_csx_element(config):
     set_content_field(config, config['keyname'], db_quote=False)
     add_csx(config["content"])
 
-def add_dir_element(config, chapter):
+def add_dir_element(config):
     from .parse_folder import parse_folder
     new_folder = config['keyname']
-    parse_folder(new_folder, chapter)
+    parse_folder(new_folder)

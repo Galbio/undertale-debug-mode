@@ -1,5 +1,9 @@
 {
 	"mode": "replace",
-	"gml_GlobalScript_scr_debug_print.gml": {},
-	"gml_GlobalScript_scr_debug_print_persistent.gml": {}
+	"gml_Script_debug_print.gml": {},
+	"gml_Script_print_message.gml": {},
+	"gml_Script_scr_debug_clear_all.gml": {},
+	"gml_Script_scr_debug_print.gml": {},
+	"gml_Script_scr_derror_print.gml": {},
+	"gml_Script_set_derror_print.gml": {}
 }

@@ -2,12 +2,12 @@ if (!dmenu_active)
 	exit;
 
 
-xx = __view_get(e__VW.XView, 0);
-yy = __view_get(e__VW.YView, 0);
-d = global.darkzone + 1;
+xx = __view_get("x", 0);
+yy = __view_get("y", 0);
+d = 1;
 
-var dmenu_arrow_timer = global.time;
-var mono_spacing = (global.darkzone == 1) ? 15 : 8;
+var dmenu_arrow_timer = global.dtime;
+var mono_spacing = 8;
 var reading_kb = dutils_reading_kb();
 
 if (dmenu_box == 0)
@@ -60,18 +60,7 @@ if (dbutton_layout == 3)
 }
 
 
-function dmenu_draw_text(arg0, arg1, arg2)
-{
-	_draw_x = arg0;
-	_draw_y = arg1;
-	var str = arg2;
-
-	var _text = dmenu_draw_sprite_tags(str);
-	dutils_draw_monospace(_draw_x, _draw_y, _text);
-}
-
-
-button_count = array_length(dbuttons);
+button_count = darray_length(dbuttons);
 
 draw_set_color(c_white);
 draw_rectangle(((xcenter - (menu_width / 2) - 3) * d) + xx, ((ycenter - (menu_height / 2) - 3) * d) + yy, ((xcenter + (menu_width / 2) + 3) * d) + xx, ((ycenter + (menu_height / 2) + 3) * d) + yy, false);
@@ -79,7 +68,7 @@ draw_set_color(c_black);
 draw_rectangle(((xcenter - (menu_width / 2)) * d) + xx, ((ycenter - (menu_height / 2)) * d) + yy, ((xcenter + (menu_width / 2)) * d) + xx, ((ycenter + (menu_height / 2)) * d) + yy, false);
 
 
-var myfnt = (global.darkzone) ? fnt_mainbig : fnt_main;
+var myfnt = fnt_maintext;
 draw_set_font(myfnt);
 draw_set_color(c_white);
 
@@ -118,18 +107,22 @@ if (reading_kb)
 	draw_rectangle(left_x - cursor_padding, base_y, right_x + cursor_padding, base_y + thickness, false);
 }
 
-dmenu_draw_state_specific();
+script_execute(dmenu_draw_state_specific);
 if (dbutton_layout == 0)
 {
 	var draw_y = y_start + yy;
 	
-	for (var j = 0; j < array_length(dbuttons_2d); j++)
+	var nb_rows = darray_length(dbuttons_2d);
+	for (var j = 0; j < nb_rows; j++)
 	{
+		var cur_row = dbuttons_2d[j];
 		var draw_x = x_start + xx;
-		
-		for (var i = 0; i < array_length(dbuttons_2d[j]); i++)
+
+		var nb_col = darray_length(cur_row);
+		for (var i = 0; i < nb_col; i++)
 		{
-			var cur_text = string(dbuttons_2d[j][i].text);
+			var cur_btn = cur_row[i];
+			var cur_text = string(cur_btn.text);
 			var text_width = string_width(cur_text);
 
 			if (dvertical_index != j || dhorizontal_index != i)
@@ -173,7 +166,9 @@ if (dbutton_layout == 1)
 		var text_color = is_cur_line ? c_yellow : c_white;
 		draw_set_color(text_color);
 
-		dmenu_draw_text(_dx, _dy, dbuttons[button_index].text);
+		var bt_text = dbuttons[button_index].text;
+		scr_debug_print("Printing (" + string(_dx) + ", " + string(_dy) + "):" + bt_text);
+		script_execute(dmenu_draw_text, _dx, _dy, bt_text);
 		_dy += y_spacing;
 	}
 	
@@ -232,14 +227,17 @@ if (dbutton_layout == 3)
 {
 	var text_x = x_start + x_padding + xx;
 	var text_y = y_start + yy;
-	var cur_text = string(dbuttons_2d[0][0].text);
+
+	var temp_bt = dbuttons_2d[0];
+	var cur_text = string(temp_bt[0].text);
 
 	var is_multiline = dmenu_box == 1;
 	var buttons_y = yy + (is_multiline ? (185 * d) : (125 * d));
 	
-	for (var i = 0; i < array_length(dbuttons_2d[1]); i++)
+	temp_bt = dbuttons_2d[1];
+	for (var i = 0; i < darray_length(dbuttons_2d[1]); i++)
 	{
-		var bottom_btn_str = string(dbuttons_2d[1][i].text);
+		var bottom_btn_str = string(temp_bt[i].text);
 		var text_is_yellow = dvertical_index == 1 && dhorizontal_index == i;
 		draw_set_color(text_is_yellow ? c_yellow : c_white);
 		draw_text(x_start + (12 * power(10, i) * d) + xx, buttons_y, bottom_btn_str);
@@ -250,17 +248,10 @@ if (dbutton_layout == 3)
 	var extra_height = line_count * line_spacing;
 	var dynamic_bottom_y = text_y + (19 * d) + extra_height;
 	
-	inputbox = function(arg0, arg1, arg2, arg3)
-	{
-		var border = 1 * d;
-		draw_set_color((dvertical_index == 0 && !dutils_reading_kb()) ? c_yellow : c_white);
-		
-		for (var i = 0; i < border; i++)
-			draw_rectangle((arg0 - border) + i, (arg1 - border) + i, (arg2 + border) - i, (arg3 + border) - i, true);
-	};
-	
+
 	var box_right_edge = (((xcenter + (menu_width / 2)) * d) - x_padding) + xx;
-	inputbox(x_start + xx, text_y, box_right_edge, dynamic_bottom_y);
+	script_execute(_dmenu_draw_inputbox, x_start + xx, text_y, box_right_edge, dynamic_bottom_y);
+
 
 	var color = c_gray;
 	if (dvertical_index == 0 && reading_kb)
@@ -292,9 +283,3 @@ if (dhinter_text != "")
 
 if (dkeys_helper == 1)
 	dmenu_draw_key_helper();
-
-enum e__VW
-{
-    XView,
-    YView
-}

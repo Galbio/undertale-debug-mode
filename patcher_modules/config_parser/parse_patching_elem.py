@@ -4,7 +4,6 @@ import os
 import sys
 
 from ..utils import get_file_pos
-from .parse_chapter_config import parse_chapter_config
 
 def parse_gml_elem(keyname, file_config):
     if (keyname[0] != "." and not os.path.isfile(keyname)):
@@ -15,6 +14,7 @@ def parse_gml_elem(keyname, file_config):
     type_predic = ""
     gml_types = [
         ['gml_GlobalScript_', 'scr'],
+        ['gml_Script_', 'scr'],
         ['gml_Object_', 'obj'], 
         ['gml_RoomCC_', 'room']
     ]
@@ -66,11 +66,14 @@ def parse_patching_elem(keyname, file_config, defaults):
     if (defaults.get(keyname) is not None):
         return (None)
     
+    if (type(file_config) != dict):
+        print(f"Warning, invalid patching element `{keyname}:{file_config}`. Skipping...")
+        return (None)
+
     for key, value in defaults.items():
         file_config[key] = file_config.get(key, value)
 
     file_config['keyname'] = keyname
-    file_config['chapters'] = parse_chapter_config(file_config['chapters'])
 
     error = 0
     if (os.path.isdir(keyname)):

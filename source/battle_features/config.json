@@ -1,35 +1,19 @@
 {
-	"battle_debug.gml": {
-		"mode": "append",
-		"gml_name": "gml_Object_obj_battlecontroller_Step_0"
-	},
+	"mode": "append",
+	"gml_Script_scr_debug_runaway.gml": {},
+	"gml_Script_scr_wincombat.gml": {},
 	".replace_scr_debug": {
-		"chapters": [-1],
 		"gml_name": "gml_Object_obj_battlecontroller_Step_0",
 		"actions": [
 			{
 				"find_replace": {
-					"find": "if (scr_debug())",
-					"replace": "if (0)"
+					"find": "global.debug == 1",
+					"replace": "0"
 				}
 			}
 		]
 	},
-	".wincombat_recruit_feat": {
-		"chapters": [-1],
-		"gml_name": "gml_GlobalScript_scr_wincombat",
-		"actions": [
-			{
-				"find_replace": {
-					"find": "scr_monsterdefeat();",
-					"replace_file": "wincombat_recruit_feat.gml"
-				}
-			}
-		]
-	},
-	"wincombat_plat.gml": {
-		"chapters": [5],
-		"mode": "append",
-		"gml_name": "gml_Object_obj_plat_player_Step_0"
+	"battle_debug.gml": {
+		"gml_name": "gml_Object_obj_battlecontroller_Step_0"
 	}
 }

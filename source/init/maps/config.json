@@ -1,7 +1,8 @@
 {
 	"mode": "append",
-	"fix_enemies_objvar.csx": {},
-	"gml_GlobalScript_dmode_init_enemies.gml": {},
-	"gml_GlobalScript_dmode_init_items.gml": {},
-	"gml_GlobalScript_dinit_commands.gml": {}
+	"gml_Script_dmode_init_get_all_enemies.gml": {},
+	"gml_Script_dmode_init_enemies_id_map.gml": {},
+	"gml_Script_dmode_init_item_id_map.gml": {},
+	"gml_Script__dmode_init_item_id_map.gml": {},
+	"gml_Script_dinit_commands.gml": {}
 }

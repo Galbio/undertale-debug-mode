@@ -1,29 +1,21 @@
 dmenu_active = false;
 
-dmenu_update_history("init");
+script_execute(dmenu_update_history, "init");
 
 dbutton_max_visible = 5;
 dmenu_popup_launch = 0;
 dhinter_text = "";
 
-dgiver_infos = {
-	item_type : "",
-	item_name : "",
-	item_id : 0,
-	owned_amt : 0,
-	storage_space : 0
-};
+instance_create(0, 0, dgiver_infos);
 
-ditem_chap = global.chapter;
+script_execute(dmenu_init_warps);
+script_execute(dmenu_init_items);
+script_execute(dmenu_init_flags);
+script_execute(dmenu_init_global_changer);
+script_execute(dmenu_init_dsaves);
+script_execute(dmenu_init_fight_menu);
 
-dmenu_init_warps();
-dmenu_init_items();
-dmenu_init_flags();
-dmenu_init_global_changer();
-dmenu_init_dsaves();
-dmenu_init_fight_menu();
+dkeyboard_texts = darray_create(5, "");
 
-dkeyboard_texts = ["", "", "", "", ""];
-
-dcategories_holder = [];
+dcategories_holder = darray();
 dkeys_helper = 0;
