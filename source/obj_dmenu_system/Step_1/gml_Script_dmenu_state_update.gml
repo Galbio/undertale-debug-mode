@@ -1,18 +1,7 @@
 var state = defarg(argument0, dmenu_state, 0, argument_count);
 dmenu_state = state;
 
-var nb_button = darray_length(dbuttons);
-for (var i = 0; i < nb_button; i++) {
-	instance_destroy(dbuttons[i]);
-}
-
-var nb_row = darray_length(dbuttons_2d);
-for (var i = 0; i < nb_row; i++) {
-	var nb_column = darray_length(dbuttons_2d[i]);
-
-	for (var j = 0; j < nb_column; j++)
-		instance_destroy(darray_get(dbuttons_2d, i, j));
-}
+instance_destroy(obj_dmenu_bt);
 
 dmenu_parent_state = "";
 dcategories_holder = darray();

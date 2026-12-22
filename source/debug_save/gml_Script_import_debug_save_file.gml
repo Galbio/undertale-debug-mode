@@ -42,5 +42,7 @@ if (!directory_exists(cat_dir))
 	directory_create(cat_dir);
 
 var new_file_path = cat_dir + "/" + ext_name + ".save";
-dutils_write_file(new_file_path, json_encode(_newsave));
+dutils_write_file(new_file_path, dsave_to_string(_newsave));
+instance_destroy(_newsave);
+
 return (1);

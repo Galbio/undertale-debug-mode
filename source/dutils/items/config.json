@@ -4,5 +4,6 @@
 	"gml_Script_dutils_get_storage_space.gml": {},
 	"gml_Script_dutils_get_itemcount.gml": {},
 	"gml_Script_dutils_give_item.gml": {},
-	"gml_Script_dutils_get_itemname.gml": {}
+	"gml_Script_dutils_get_itemname.gml": {},
+	"gml_Script_dutils_item_is.gml": {}
 }

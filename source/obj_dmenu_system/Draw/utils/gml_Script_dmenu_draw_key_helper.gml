@@ -34,7 +34,7 @@ draw_rectangle(((xcenter - (menu_width / 2)) * d) + xx, ((ycenter - (menu_length
 
 var text_scale = 1;
 
-draw_set_font(fnt_main);
+draw_set_font(fnt_maintext);
 draw_set_halign(fa_right);
 draw_set_color(c_gray);
 var right_border = (xcenter + (menu_width / 2)) * d;
@@ -51,8 +51,5 @@ draw_text_transformed(x_start + xx, (((ycenter - (menu_length / 2)) + 8) * d) + 
 
 for (var i = 0; i < darray_length(dkeys_data); i++)
 {
-	draw_set_font(fnt_main);
-	draw_set_color(c_white);
-	
 	draw_text_transformed(x_start + xx, y_start + yy + (i * y_spacing), string(dkeys_data[i]), text_scale, text_scale, 0);
 }

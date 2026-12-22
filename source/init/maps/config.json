@@ -3,6 +3,6 @@
 	"gml_Script_dmode_init_get_all_enemies.gml": {},
 	"gml_Script_dmode_init_enemies_id_map.gml": {},
 	"gml_Script_dmode_init_item_id_map.gml": {},
-	"gml_Script__dmode_init_item_id_map.gml": {},
+	"gml_Script__dmode_init_get_itemlst.gml": {},
 	"gml_Script_dinit_commands.gml": {}
 }

@@ -11,7 +11,7 @@ var subs = darray(
 		dmenu_makebt(dstr("Debug mode save", "Sauvegarde mode debug"), "export_debug"),
 		dmenu_makebt(dstr("Default Deltarune save", "Sauvegarde Deltarune par défaut"), "export_vanilla")
 );
-dmenu_create_category(2, subs);
+script_execute(dmenu_create_category, 2, subs);
 
 subs = darray(
 		dmenu_makebt(dstr("Rename", "Renommer"), "rename"),

@@ -15,6 +15,6 @@ if (!file_exists(raw_file_path)) {
 var save_content = dutils_read_file(raw_file_path);
 file_delete(raw_file_path);
 
-_newsave.save_file = save_content;
-dutils_write_file(save_path, json_encode(_newsave));
+_newsave.save_content = save_content;
+dutils_write_file(save_path, dsave_to_string(_newsave));
 instance_destroy(_newsave);

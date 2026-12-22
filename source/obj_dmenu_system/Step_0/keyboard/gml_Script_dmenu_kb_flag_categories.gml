@@ -9,7 +9,7 @@ var flag_text = dkeyboard_texts[0];
 var value_text = dkeyboard_texts[1];
 
 if (!dutils_isuint(flag_text, true)) {
-	snd_play(299);
+	snd_play(snd_shock);
 	return (1);
 }
 

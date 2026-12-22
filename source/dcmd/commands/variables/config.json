@@ -2,6 +2,9 @@
 	"mode": "append",
 	"gml_Script__dcmd_check_access_lst.gml": {},
 	"gml_Script__dcmd_get_global_string.gml": {},
+	"gml_Script_dcmd_get_ini_val.gml": {},
+	"gml_Script_dcmd_set_ini_val.gml": {},
+	"gml_Script__dcmd_ini_get_checking_type.gml": {},
 	"gml_Script__dcmd_set_global.gml": {},
 	"gml_Script_dcmd_set_global.gml": {}
 }

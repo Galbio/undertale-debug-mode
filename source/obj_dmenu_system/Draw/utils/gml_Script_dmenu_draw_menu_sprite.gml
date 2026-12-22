@@ -12,7 +12,7 @@ var spr_angle = 0;
 var xscale = 1;
 var yscale = 1;
 var spr_alpha = 1;
-var timing = global.time;
+var timing = global.dtime;
 
 switch (sprite_id)
 {

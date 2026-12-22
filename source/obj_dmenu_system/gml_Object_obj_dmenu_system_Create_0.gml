@@ -5,6 +5,7 @@ script_execute(dmenu_update_history, "init");
 dbutton_max_visible = 5;
 dmenu_popup_launch = 0;
 dhinter_text = "";
+cur_btn = undefined;
 
 instance_create(0, 0, dgiver_infos);
 

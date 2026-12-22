@@ -22,3 +22,7 @@ cmd += " " + global_name + ' "' + global_value + '"';
 dconsole_exec(cmd);
 if (reading_double_flag)
 	dhorizontal_index = 0;
+
+if (global_name == "flag[5]") { // fun value, must update the ini
+	dconsole_exec("setini undertale.ini General fun " + global_value);
+}

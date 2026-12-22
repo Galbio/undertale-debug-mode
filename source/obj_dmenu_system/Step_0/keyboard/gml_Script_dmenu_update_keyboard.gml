@@ -12,7 +12,8 @@ var kill_method = script_execute(keyboard_func);
 if (kill_method == -1 || kill_method == undefined) // keep reading
 	exit;
 
-snd_play(snd_movemenu);
+snd_play(snd_select);
+enter_pressed = false;
 dutils_clear_key(vk_enter);
 
 if (kill_method == 0) // success reading, reset variables

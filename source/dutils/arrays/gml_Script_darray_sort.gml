@@ -28,3 +28,5 @@ for (var i = 0; i < lst_size; i++) {
 		}
 	}
 }
+
+return (lst);

@@ -8,23 +8,21 @@ if (ipt_type == "string")
 else if (ipt_type != "number")
 	scr_debug_print("Input type = " + ipt_type);
 
-var _control_limit = 10;
 var _game_idx = -1;
-for (var i = 0 i < _control_limit; i++) {
-	if (global.input_k[i] != key)
-		continue;
+if (key == ord("Z") || key == vk_enter)
+	_game_idx = 0;
+if (key == ord("X") || key == vk_shift)
+	_game_idx = 1;
+if (key == ord("C") || key == vk_control)
+	_game_idx = 2;
 
-	_game_idx = i;
-	break;
-}
 
 /*if (value == 0)
-	keyboard_clear(key);
+	keyboard_key_release(key);
 else
-	keyboard_press(key);
+	keyboard_key_press(key);*/
 
 if (_game_idx != -1) {
-	global.input_held[_game_idx] = value;
-	global.input_pressed[_game_idx] = value;
-}*/
-//TODO
+	global.control_pressed[_game_idx] = value;
+	global.control_state[_game_idx] = value;
+}

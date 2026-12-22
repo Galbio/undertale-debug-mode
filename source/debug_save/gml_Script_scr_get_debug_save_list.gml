@@ -1,11 +1,15 @@
 var base_dir = "debug_save/";
 
+instance_destroy(obj_dsave_json);
+
 var dirs_to_scan = darray(base_dir);
 var files_to_read = darray();
 
 while (darray_length(dirs_to_scan) > 0)
 {
-	var current_dir = darray_pop(dirs_to_scan);
+	var current_dir = darray_get(dirs_to_scan, -1);
+	dirs_to_scan = darray_resize(dirs_to_scan, -1);
+
 	var f_name = file_find_first(current_dir + "*", 16);
 	
 	while (f_name != "")
@@ -33,7 +37,5 @@ for (var i = 0; i < nb_files; i++)
 	unsorted_saves[i] = dsaves_get_file_info(files_to_read[i]);
 }
 
-darray_sort(unsorted_saves, dsave_sort_saves);
-
-debug_saves = unsorted_saves;
+debug_saves = darray_sort(unsorted_saves, dsave_sort_saves);
 return (debug_saves);

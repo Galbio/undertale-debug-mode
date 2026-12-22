@@ -39,10 +39,11 @@ for (var i = arg_start_index; i < cmd_len; i++)
 		cur_arg += char;
 	}
 }
+
 if (cur_quote != "")
 {
 	scr_debug_print("Error: quotes not closed during command parsing (got " + cur_quote + ")");
-	return (argv);
+	return (undefined);
 }
 
 scr_debug_print("Adding at argv[" + string(argv_index) + "] = " + cur_arg);

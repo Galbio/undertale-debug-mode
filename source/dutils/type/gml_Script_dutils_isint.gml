@@ -1,6 +1,6 @@
 var str = argument0;
 var print_error = argument1;
-var is_uint = argument2;
+var is_uint = defarg(argument2, false, 2, argument_count);
 
 var str_len = string_length(str);
 if (str_len == 0)

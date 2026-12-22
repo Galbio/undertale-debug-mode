@@ -21,15 +21,15 @@ for (var i = 0; i < nb_debug_save; i++)
 {
 	var _save = debug_saves[i];
 
-	var _cate_id = _dmenu_check_dsave_cate_id(_save.cat, categories);
+	var _cate_id = _dmenu_check_dsave_cate_id(_save.Category, categories);
 	if (_cate_id == darray_length(subs))
 		subs = darray_push(subs, darray());
 
-	if (save_substr != "" && !string_pos(save_substr, _save.name))
+	if (save_substr != "" && !string_pos(save_substr, _save.SaveName))
 		continue;
 
-	var save_bt = dmenu_makebt(_save.name, _save);
-	if (_save.cat == "")
+	var save_bt = dmenu_makebt(_save.SaveName, _save);
+	if (_save.Category == "")
 		dbuttons = darray_push(dbuttons, save_bt);
 	else
 		subs[_cate_id] = darray_push(subs[_cate_id], save_bt)

@@ -89,14 +89,16 @@ if (reading_kb)
 
 if (reading_kb)
 {
-	var base_x = x_start + xx;
-	var base_y = y_start + yy + ((dmenu_start_index + 1) * y_spacing) - 10;
-	var thickness = 1 * d;
-	var cursor_padding = 3 * d;
+	var base_x = xx + x_start;
+	var base_y = yy + y_start + ((dmenu_start_index + 1) * y_spacing) - 5;
+	var thickness = 1;
+	var cursor_padding = 3;
 
-	var prefix_len = 0; //TODO cur_btn.data;
+	var prefix_len = 0;
+	if (cur_btn != undefined)
+		prefix_len = cur_btn.data;
+
 	var w_prefix = prefix_len * mono_spacing;
-
 	var ipt_text = dkeyboard_texts[dhorizontal_index];
 	var w_input = string_length(ipt_text) * mono_spacing;
 
@@ -121,8 +123,8 @@ if (dbutton_layout == 0)
 		var nb_col = darray_length(cur_row);
 		for (var i = 0; i < nb_col; i++)
 		{
-			var cur_btn = cur_row[i];
-			var cur_text = string(cur_btn.text);
+			var _cur_btn = cur_row[i];
+			var cur_text = string(_cur_btn.text);
 			var text_width = string_width(cur_text);
 
 			if (dvertical_index != j || dhorizontal_index != i)
@@ -151,8 +153,8 @@ if (dbutton_layout == 1)
 	var dcan_scroll_up = (option_start_index > 0);
 	if (dcan_scroll_up)
 	{
-		var _yoffset = (dbutton_max_visible * (y_spacing * -0.03));
-		draw_sprite_ext(spr_pianoarrow, 1, _dx, _dy + _yoffset + dmenu_arrow_yoffset, darrow_scale, -darrow_scale, 0, c_white, 1);
+		var _yoffset = (dbutton_max_visible * (y_spacing * -0.12));
+		draw_sprite_ext(spr_pianoarrow, 3, _dx, _dy - (y_spacing / 2) + dmenu_arrow_yoffset, darrow_scale, darrow_scale, 0, c_white, 1);
 	}
 	
 
@@ -174,7 +176,7 @@ if (dbutton_layout == 1)
 	var dcan_scroll_down = ((option_start_index + nb_option_to_draw) != button_count);
 	if (dcan_scroll_down)
 	{
-		draw_sprite_ext(spr_pianoarrow, 2, _dx, _dy - dmenu_arrow_yoffset, darrow_scale, darrow_scale, 0, c_white, 1);
+		draw_sprite_ext(spr_pianoarrow, 1, _dx, _dy - dmenu_arrow_yoffset, darrow_scale, darrow_scale, 0, c_white, 1);
 	}
 }
 
@@ -188,28 +190,15 @@ if (dbutton_layout == 2)
 	
 	var given_id = dgiver_infos.item_id;
 	var given_name = dgiver_infos.item_name;
-	var given_type = dgiver_infos.item_type;
+	var given_type = "items";
 
 	var itemreminder = "[" + string(given_name) + "]";
-	var item_cate_name;
-	var limit = dutils_get_storage_space(given_type);
+	var item_cate_name = "NO ITEM TYPE";
+	var limit = dutils_get_storage_space();
 	switch (given_type)
 	{
 		case "items":
-		case "litems":
 			item_cate_name = dstr("ITEMs: ", "OBJETs : ");
-			break;
-
-		case "armors":
-			item_cate_name = dstr("ARMORs: ", "ARMUREs : ");
-			break;
-
-		case "weapons":
-			item_cate_name = dstr("WEAPONs: ", "ARMEs : ");
-			break;
-
-		case "keyitems":
-			item_cate_name = dstr("KEY ITEMs: ", "OBJETs CLÉs : ");
 			break;
 	}
 
@@ -217,9 +206,9 @@ if (dbutton_layout == 2)
 
 	var text_width = string_width(itemreminder);
 	draw_text(((xcenter * d) - (text_width / 2)) + xx, ((ycenter - 22) * d) + yy, itemreminder);
-	darrow_scale = d / 2;
-	draw_sprite_ext(spr_pianoarrow, 1, ((xcenter - 15) * d) + xx + dmenu_arrow_yoffset, ((ycenter + 6) * d) + yy, darrow_scale, darrow_scale, 0, c_white, 1);
-	draw_sprite_ext(spr_pianoarrow, 3, (((xcenter + 15) * d) + xx) - dmenu_arrow_yoffset, ((ycenter + 12) * d) + yy, darrow_scale, darrow_scale, 0, c_white, 1);
+	darrow_scale = 1.5;
+	draw_sprite_ext(spr_pianoarrow, 0, (xcenter - 25) + xx + dmenu_arrow_yoffset, ycenter + yy + 5, darrow_scale, darrow_scale, 0, c_white, 1);
+	draw_sprite_ext(spr_pianoarrow, 2, (xcenter + 15) + xx - dmenu_arrow_yoffset, ycenter + yy + 5, darrow_scale, darrow_scale, 0, c_white, 1);
 }
 
 if (dbutton_layout == 3)

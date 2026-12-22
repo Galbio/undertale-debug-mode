@@ -25,7 +25,7 @@ for (var i = 0; i < darray_length(update_lst); i++)
 	);
 }
 
-dutils_write_file(_file, json_encode(_json));
+dutils_write_file(_file, dsave_to_string(_json));
 snd_play(snd_save);
 
 instance_destroy(_json);

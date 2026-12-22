@@ -8,7 +8,7 @@ if (!_exit)
 var plot_text = dkeyboard_texts[0];
 scr_debug_print("Reading |" + plot_text + "|");
 if (!dutils_isnum(plot_text, true)) {
-	snd_play(299);
+	snd_play(snd_shock);
 	return (1);
 }
 

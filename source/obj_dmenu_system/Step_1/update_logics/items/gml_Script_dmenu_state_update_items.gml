@@ -1,22 +1,44 @@
 dmenu_parent_state = "items";
+
 dmenu_title = dstr("Item List", "Liste d'objets");
+if (dmenu_state == "armors")
+	dmenu_title = dstr("Armor List", "Liste d'armures");
+else if (dmenu_state == "weapons")
+	dmenu_title = dstr("Weapon List", "Liste d'armes");
 
-var max_len = 33;
-var range_start = 0
-var range_end = 70;
+dbuttons = darray(
+	dmenu_makebt(dstr("Search", "Rechercher"))
+);
 
-for (var _id = range_start; _id < range_end; _id++)
+dmenu_set_bttype(dbuttons[0], "keyboard");
+var item_substr = dkeyboard_texts[0];
+if (dutils_reading_kb() || item_substr != "") {
+	dbuttons[0].text = dstr("Contains: ", "Contient : ");
+	dbuttons[0].data = string_length(dbuttons[0].text);
+	dbuttons[0].text += item_substr;
+}
+item_substr = string_lower(item_substr);
+
+
+var item_lst = ds_map_find_value(global.item_id_map, dmenu_state);
+var nb_item = darray_length(item_lst);
+for (var i = 0; i < nb_item; i++)
 {
-	var itemname = dutils_get_itemname(_id);
-	if (itemname == "" || itemname == " ")
-		continue;
+	var item_node = item_lst[i];
 
-	var combined = string_replace_all(itemname, "#", " ");
+	var item_id = item_node[0];
+	var item_name = item_node[1];
+
+	if (item_substr != "" && !string_pos(item_substr, string_lower(item_name))) {
+		continue;
+	}
+
+	var combined = item_name;
+	if (dmenu_state == "armors"  && global.armor == item_id ||
+		dmenu_state == "weapons" && global.weapon == item_id)
+		combined += dstr(" (Equiped)", " (Équipé)");
 	
-	if (string_length(combined) > max_len)
-		combined = string_copy(combined, 1, max_len - 3) + "...";
-	
-	dbuttons = darray_push(dbuttons, dmenu_makebt(combined, i));
+	dbuttons = darray_push(dbuttons, dmenu_makebt(combined, item_id));
 }
 
 dmenu_box = 2;

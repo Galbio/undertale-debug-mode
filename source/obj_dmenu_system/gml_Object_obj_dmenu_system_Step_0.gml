@@ -1,13 +1,19 @@
 if (!dutils_reading_kb() && keyboard_check_pressed(ord("D")))
 {
 	dmenu_active = !dmenu_active;
-	if (dmenu_state == "")
-		script_execute(dmenu_state_update_main_menu);
-	
-	if (dmenu_active)
+
+	if (dmenu_active) {
+		var _update_state = dmenu_state;
+		if (dmenu_state == "")
+			_update_state = "debug";
+
+		script_execute(dmenu_state_update, _update_state);
 		snd_play(snd_elecdoor_open);
-	else
+	}
+	
+	else {
 		snd_play(snd_elecdoor_close);
+	}
 
 	global.interact = dmenu_active;
 }
@@ -20,7 +26,8 @@ right_held = dutils_key_pressed(vk_right);
 up_held = dutils_key_pressed(vk_up);
 down_held = dutils_key_pressed(vk_down);
 
-enter_pressed = keyboard_check_pressed(vk_enter);
+enter_pressed = control_check_pressed(0);
+cancel_pressed = control_check_pressed(1);
 left_pressed = keyboard_check_pressed(vk_left);
 right_pressed = keyboard_check_pressed(vk_right);
 up_pressed = keyboard_check_pressed(vk_up);
@@ -49,16 +56,15 @@ if (!dutils_reading_kb())
 	var changed_page = original_page != dhorizontal_page;
 
 	if (changed_x || changed_y || changed_page)
-		snd_play(snd_movemenu);
+		snd_play(snd_select);
 
 	if (dbutton_layout != 2 && (changed_x || changed_page))
 		script_execute(dmenu_set_reindex, true);
 
-	//TODO put vanilla functions
     if (enter_pressed)
 		script_execute(dmenu_confirm);
     
-    if (keyboard_check_pressed(vk_shift) || keyboard_check_pressed(ord("X")))
+    if (cancel_pressed)
 		script_execute(dmenu_cancel);
 
 	if (dhorizontal_page != original_page)

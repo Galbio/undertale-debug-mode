@@ -9,7 +9,7 @@ var source_file = argv[1];
 if (!file_exists(source_file))
 {
 	scr_debug_print(dstr("Error: Base save file not found", "Erreur : Fichier de sauvegarde de base introuvable"));
-	snd_play(snd_error);
+	snd_play(snd_shock);
 	return (1);
 }
 
@@ -27,7 +27,7 @@ else if (export_mode == "debug")
 else
 {
 	scr_debug_print(dstr("Error: unrecognized export format", "Erreur : format d'export inconnu"));
-	snd_play(snd_error);
+	snd_play(snd_shock);
 	return (1);
 }
 return (0);

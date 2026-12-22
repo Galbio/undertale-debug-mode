@@ -1,6 +1,10 @@
 var cmd_str = argument0;
 
 var argv = dconsole_parse_cmd(cmd_str);
+if (argv == undefined) {
+	return (-1);
+}
+
 var command;
 
 if (darray_length(argv) == 0)

@@ -3,6 +3,8 @@
 	"gml_Script_darray.gml": {},
 	"gml_Script_darray_create.gml": {},
 	"gml_Script_darray_get.gml": {},
+	"gml_Script_darray_set.gml": {},
+	"gml_Script__darray_backset.gml": {},
 	"gml_Script_darray_copy_all.gml": {},
 	"gml_Script_darray_copy.gml": {},
 	"gml_Script_darray_delete.gml": {},

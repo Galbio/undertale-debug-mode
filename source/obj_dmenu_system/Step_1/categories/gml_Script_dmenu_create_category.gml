@@ -19,10 +19,14 @@ if (cate_id == undefined) {
 }
 
 cate_parent_btn.category = cate_id;
-dmenu_set_bttype(cate_parent_btn, "category");
+ex(dmenu_set_bttype, cate_parent_btn, "category");
 
-var collapsed = dmenu_category_collapsed(cate_id);
+var collapsed = ex(dmenu_category_collapsed, cate_id);
 cate_parent_btn.text += (!collapsed) ? " v" : " ^";
 
-if (!collapsed)
-	dcategories_holder = darray_push(dcategories_holder, darray(base_y, category_options));
+if (collapsed)
+	exit;
+
+dcategories_holder = darray_push(dcategories_holder, 
+	darray(base_y, category_options)
+);

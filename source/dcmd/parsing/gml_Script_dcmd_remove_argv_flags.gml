@@ -1,28 +1,28 @@
 var argv = argument0;
 var argc = darray_length(argv);
 
-var flags_saw = 0;
+var check_flags = 1;
 var flag_suffix = "--";
 var flag_suf_len = string_length(flag_suffix);
 
-for (var i = 1; i < argc; i++)
+var new_argv = darray();
+var new_argc = 0;
+
+for (var i = 0; i < argc; i++)
 {
 	var arg = argv[i];
 	
 	if (arg == flag_suffix)
 	{
-		flags_saw++;
-		break;
+		check_flags = 0;
+		continue;
 	}
 	
-	var arg_len = string_length(arg);
-	if (arg_len >= 2 && (string_copy(arg, 1, flag_suf_len) == flag_suffix))
-	{
-		flags_saw++;
-		for (var j = i; j < (argc - flags_saw); j++)
-			argv[j] = argv[j + 1];
-	}
+	if (check_flags && string_copy(arg, 1, flag_suf_len) == flag_suffix)
+		continue;
+
+	new_argv[new_argc++] = arg;
 }
 
-darray_resize(argv, argc - flags_saw);
-return (argv);
+new_argv[new_argc] = undefined;
+return (new_argv);

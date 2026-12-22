@@ -16,22 +16,20 @@ if (access_lst_len == 1) {
 	glob_value = end_value;
 }
 else if (access_lst_len == 2) {
-	glob_value[lst[1]] = end_value;
+	glob_value = darray_set(glob_value, lst[1], end_value);
 }
-
-//TODO
-/*else if (access_list_len == 3) {
-	glob_value[lst[1]][lst[2]] = end_value;
+else if (access_list_len == 3) {
+	glob_value = darray_set(glob_value, lst[1], lst[2], end_value);
 }
 else if (access_list_len == 4) {
-	glob_value[lst[1]][lst[2]][lst[3]] = end_value;
+	glob_value = darray_set(glob_value, lst[1], lst[2], lst[3], end_value);
 }
 else if (access_list_len == 5) {
-	glob_value[lst[1]][lst[2]][lst[3]][lst[4]] = end_value;
+	glob_value = darray_set(glob_value, lst[1], lst[2], lst[3], lst[4], end_value);
 }
 else if (access_list_len == 6) {
-	glob_value[lst[1]][lst[2]][lst[3]][lst[4]][lst[5]] = end_value;
-}*/
+	glob_value = darray_set(glob_value, lst[1], lst[2], lst[3], lst[4], lst[5], end_value);
+}
 
 variable_global_set(glob_name, glob_value);
 return (0);

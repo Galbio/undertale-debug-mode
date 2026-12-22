@@ -5,7 +5,7 @@ if (name_is_id) {
 	return (real(target_name));
 }
 
-var itemtype_lst = ds_map_find_value(global.item_id_map, "item");
+var itemtype_lst = ds_map_find_value(global.item_id_map, "items");
 if (itemtype_lst == undefined) {
 	scr_derror_print("Error: no item map defined");
 	return (undefined);
