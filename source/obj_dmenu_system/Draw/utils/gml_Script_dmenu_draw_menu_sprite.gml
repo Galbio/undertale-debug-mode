@@ -23,7 +23,7 @@ switch (sprite_id)
 		var side_arrows_mult = darray(12, 5);
 		var _arrow_scale = 1;
 
-		spr = spr_pianoarrow_0;
+		spr = spr_pianoarrow;
 		dx += floor(mono_spacing / 2) + (2 * sin(timing / 10));
 		dy += side_arrows_mult[_left];
 		xscale = _arrow_scale;

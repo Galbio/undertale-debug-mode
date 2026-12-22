@@ -18,7 +18,7 @@ for (var i = 0; i < nb_enemies; i++)
 	var _enemy = dfight_menu.all_enemies[i];
 	var _enemy_name = _enemy[2];
 
-	if (!string_pos(enemy_substr, string_lower(_enemy_name)))
+	if (enemy_substr != "" && !string_pos(enemy_substr, string_lower(_enemy_name)))
 		continue;
 
 	var _enemy_id = _enemy.enemy_id;

@@ -21,10 +21,14 @@ for (var i = 0; i < _len; i++) {
 
 	if (method == "add") {
 		historic = darray_push(historic, variable_instance_get(id, state_varname));
+		variable_instance_set(id, historic_varname, historic);
 		variable_instance_set(id, state_varname, default_val);
 	}
 	else if (method == "pop") {
-		variable_instance_set(id, state_varname, darray_pop(historic));
+		var last_var = darray_get(historic, -1);
+		historic = darray_resize(historic, -1);
+		variable_instance_set(id, historic_varname, historic);
+		variable_instance_set(id, state_varname, last_var);
 	}
 	else if (method == "init") {
 		variable_instance_set(id, historic_varname, darray());

@@ -65,6 +65,9 @@ if (!dutils_reading_kb())
 		script_execute(dmenu_set_reindex, true);
 }
 
+if (!dmenu_active)
+	exit;
+
 if (dmenu_step_reindex == true)
 {
 	script_execute(dmenu_state_update, dmenu_state);

@@ -25,7 +25,7 @@ for (var i = 0; i < nb_debug_save; i++)
 	if (_cate_id == darray_length(subs))
 		subs = darray_push(subs, darray());
 
-	if (!string_pos(save_substr, _save.name))
+	if (save_substr != "" && !string_pos(save_substr, _save.name))
 		continue;
 
 	var save_bt = dmenu_makebt(_save.name, _save);

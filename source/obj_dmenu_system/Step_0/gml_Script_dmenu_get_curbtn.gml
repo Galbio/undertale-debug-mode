@@ -1,3 +1,5 @@
+cur_btn = undefined;
+
 if (dbutton_layout == 0 || dbutton_layout == 3) {
 	cur_btn = darray_get(dbuttons_2d, dvertical_index, dhorizontal_index);
 }

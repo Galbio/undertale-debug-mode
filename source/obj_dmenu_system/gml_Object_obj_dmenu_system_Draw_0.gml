@@ -94,7 +94,7 @@ if (reading_kb)
 	var thickness = 1 * d;
 	var cursor_padding = 3 * d;
 
-	var prefix_len = cur_btn.data;
+	var prefix_len = 0; //TODO cur_btn.data;
 	var w_prefix = prefix_len * mono_spacing;
 
 	var ipt_text = dkeyboard_texts[dhorizontal_index];
@@ -143,7 +143,7 @@ if (dbutton_layout == 1)
 	var nb_option_to_draw = min(dbutton_max_visible, button_count);
 
 	var dmenu_arrow_yoffset = 2 * sin(dmenu_arrow_timer / 10);
-	var darrow_scale = d / 2;
+	var darrow_scale = 1.5;
 	
 	var _dx = xx + x_start;
 	var _dy = yy + y_start;
@@ -152,7 +152,7 @@ if (dbutton_layout == 1)
 	if (dcan_scroll_up)
 	{
 		var _yoffset = (dbutton_max_visible * (y_spacing * -0.03));
-		draw_sprite_ext(spr_morearrow, 0, _dx, _dy + _yoffset + dmenu_arrow_yoffset, darrow_scale, -darrow_scale, 0, c_white, 1);
+		draw_sprite_ext(spr_pianoarrow, 1, _dx, _dy + _yoffset + dmenu_arrow_yoffset, darrow_scale, -darrow_scale, 0, c_white, 1);
 	}
 	
 
@@ -167,7 +167,6 @@ if (dbutton_layout == 1)
 		draw_set_color(text_color);
 
 		var bt_text = dbuttons[button_index].text;
-		scr_debug_print("Printing (" + string(_dx) + ", " + string(_dy) + "):" + bt_text);
 		script_execute(dmenu_draw_text, _dx, _dy, bt_text);
 		_dy += y_spacing;
 	}
@@ -175,7 +174,7 @@ if (dbutton_layout == 1)
 	var dcan_scroll_down = ((option_start_index + nb_option_to_draw) != button_count);
 	if (dcan_scroll_down)
 	{
-		draw_sprite_ext(spr_morearrow, 0, _dx, _dy - dmenu_arrow_yoffset, darrow_scale, darrow_scale, 0, c_white, 1);
+		draw_sprite_ext(spr_pianoarrow, 2, _dx, _dy - dmenu_arrow_yoffset, darrow_scale, darrow_scale, 0, c_white, 1);
 	}
 }
 
@@ -219,8 +218,8 @@ if (dbutton_layout == 2)
 	var text_width = string_width(itemreminder);
 	draw_text(((xcenter * d) - (text_width / 2)) + xx, ((ycenter - 22) * d) + yy, itemreminder);
 	darrow_scale = d / 2;
-	draw_sprite_ext(spr_morearrow, 0, ((xcenter - 15) * d) + xx + dmenu_arrow_yoffset, ((ycenter + 6) * d) + yy, darrow_scale, darrow_scale, 270, c_white, 1);
-	draw_sprite_ext(spr_morearrow, 0, (((xcenter + 15) * d) + xx) - dmenu_arrow_yoffset, ((ycenter + 12) * d) + yy, darrow_scale, darrow_scale, 90, c_white, 1);
+	draw_sprite_ext(spr_pianoarrow, 1, ((xcenter - 15) * d) + xx + dmenu_arrow_yoffset, ((ycenter + 6) * d) + yy, darrow_scale, darrow_scale, 0, c_white, 1);
+	draw_sprite_ext(spr_pianoarrow, 3, (((xcenter + 15) * d) + xx) - dmenu_arrow_yoffset, ((ycenter + 12) * d) + yy, darrow_scale, darrow_scale, 0, c_white, 1);
 }
 
 if (dbutton_layout == 3)

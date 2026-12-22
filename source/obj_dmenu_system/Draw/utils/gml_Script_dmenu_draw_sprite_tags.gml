@@ -51,5 +51,4 @@ for (var i = 1; i <= slen; i++)
 		_temp_word += _lookup_char;
 	}
 }
-scr_debug_print("Returning " + string(ret_string));
 return (ret_string);

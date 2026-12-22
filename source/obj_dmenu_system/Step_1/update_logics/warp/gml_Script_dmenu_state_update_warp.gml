@@ -20,8 +20,9 @@ for (var i = 0; i < nb_rooms; i++)
 	var _room_name = _room[0];
 	var _room_id = _room[1];
 
-	if (!string_pos(room_substr, _room_name))
+	if (room_substr != "" && !string_pos(room_substr, _room_name)) {
 		continue;
+	}
 	
 	var combined = _room_name;
 	dbuttons = darray_push(dbuttons, dmenu_makebt(combined, _room_id));
