@@ -9,8 +9,9 @@ global.fps_speed = 30;
 global.dpause_dialog = 0;
 global.dprint_errors = true;
 
-global.dfight_opt_target_all = false;
+global.dmode_map = ds_map_create();
 
+global.dfight_opt_target_all = false;
 dinit_commands();
 
 instance_create(0, 0, obj_dkeyboard_system);

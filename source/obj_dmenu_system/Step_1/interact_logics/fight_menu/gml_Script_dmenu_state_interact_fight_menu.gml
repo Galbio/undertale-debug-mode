@@ -2,8 +2,9 @@ var _id = cur_btn.data;
 
 if (_id == "fight") {
 	var cmd = "fight";
-	for (var i = 0; i < dfight_menu.nb_enemies; i++)
-		cmd += ' "' + string(dfight_menu.enemies[i].enemy_id) + '"';
+	for (var i = 0; i < dfight_menu.nb_enemies; i++) {
+		cmd += ' "' + string(darray_get(dfight_menu.enemies[i], 0)) + '"';
+	}
 
 	script_execute(dmenu_reset_menu);
 	dconsole_exec(cmd);

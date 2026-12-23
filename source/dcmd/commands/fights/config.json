@@ -1,0 +1,23 @@
+{
+	"mode": "append",
+	"gml_Script__dcmd_fight_fetch_enemies.gml": {},
+	"gml_Script__dcmd_fight_fetch_enemy.gml": {},
+	"gml_Script__dcmd_fight_get_fight_music.gml": {},
+	"gml_Script_dcmd_fight.gml": {},
+	"gml_Script__dcmd_start_fight.gml": {},
+	"gml_Script__dcmd_fight_parse_flags.gml": {},
+	"gml_Script__dcmd_fight_set_music.gml": {},
+	"gml_Script__dcmd_start_battle_back.gml": {},
+
+	".launch_music": {
+		"gml_name": "gml_Object_obj_battlecontroller_Create_0",
+		"actions": [
+			{
+				"find_replace": {
+					"find": "scr_battlegroup(0, 0, 0, 0, 0);",
+					"replace": "scr_battlegroup(0, 0, 0, 0, 0);if (global.battlegroup == -1) _dcmd_start_fight();"
+				}
+			}
+		]
+	}
+}

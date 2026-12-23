@@ -21,14 +21,14 @@ switch (sprite_id)
 		var _left = (sprite_id == "larrow");
 
 		var side_arrows_mult = darray(12, 5);
-		var _arrow_scale = 1;
+		var _arrow_scale = 1.5;
 
 		spr = spr_pianoarrow;
 		dx += floor(mono_spacing / 2) + (2 * sin(timing / 10));
 		dy += side_arrows_mult[_left];
 		xscale = _arrow_scale;
 		yscale = _arrow_scale;
-		spr_frame = (_left) ? 1 : 3;
+		spr_frame = (_left) ? 0 : 2;
 		break;
 
 	default:

@@ -40,8 +40,7 @@ if (dutils_reading_kb())
 {
 	script_execute(dmenu_update_keyboard);
 }
-
-if (!dutils_reading_kb())
+else
 {
 	var original_page = dhorizontal_page;
 	var original_x = dhorizontal_index;

@@ -21,7 +21,7 @@ for (var i = 0; i < nb_enemies; i++)
 	if (enemy_substr != "" && !string_pos(enemy_substr, string_lower(_enemy_name)))
 		continue;
 
-	var _enemy_id = _enemy.enemy_id;
+	var _enemy_id = _enemy[0];
 	var combined = _enemy_name + " (ID " + string(_enemy_id) + ")";
 	dbuttons = darray_push(dbuttons, dmenu_makebt(combined, _enemy));
 }
