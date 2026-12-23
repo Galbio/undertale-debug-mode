@@ -16,6 +16,7 @@ for (var i = 0; i < 3; i++) {
 	if (_kill) {
 		global.monsterhp[i] = -1;
 		monster.takedamage = _dmg;
+		monster.shudder = 8;
 		monster.alarm[3] = 5;
 	}
 	else {
@@ -35,4 +36,5 @@ else {
 	obj_heart.x = 278;
 }
 
+caster_free(global.batmusic);
 control_clear(0);

@@ -1,11 +1,12 @@
 {
-	"gml_name": "gml_Object_obj_dialoguer_Step_0",
-	".allow_cskip": {
+	"gml_Object_obj_base_writer_Step_0.gml": {},
+	".remove_dialoguer_interactions": {
+		"gml_name": "gml_Object_obj_dialoguer_Step_0",
 		"actions": [
 			{
 				"find_replace": {
-					"find": "if (global.facechange == 2)",
-					"replace_file": "added_code.gml"
+					"find_file": "obj_dialoguer_find",
+					"replace_file": "obj_dialoguer_replace"
 				}
 			}
 		]

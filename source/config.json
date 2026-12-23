@@ -20,6 +20,7 @@
 		"godmode",
         "noclip",
 		"obj_writer",
+        "battle_dialog_pause",
         "obj_dconsole_system",
         "obj_dmenu_system"
     ]

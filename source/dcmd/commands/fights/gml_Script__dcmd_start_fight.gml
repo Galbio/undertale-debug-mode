@@ -1,8 +1,8 @@
-instance_destroy(obj_monsterparent);
-var enemy_lst = ds_map_find_value(global.dmode_map, "dcmd_fight_enemies");
+var enemy_lst_key = "dcmd_fight_enemies";
+
+var enemy_lst = ds_map_find_value(global.dmode_map, enemy_lst_key);
 nb_enemies = darray_length(enemy_lst);
 
-global.turn = 0;
 for (var i = 0; i < 4; i++) {
 	global.monster[i] = 0;
 }
@@ -26,7 +26,6 @@ for (var myself = 0; myself < nb_enemies; myself++) {
 	_create_x += 200;
 }
 
-global.msg[0] = "* Oh non des ennemis !";
 if (global.batmusic == undefined) {
 	global.batmusic = caster_load("music/battle" + string(irandom(1) + 1) + ".ogg");
 }

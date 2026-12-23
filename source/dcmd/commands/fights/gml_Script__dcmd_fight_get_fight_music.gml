@@ -47,3 +47,5 @@ for (var i = 0; i < nb_enemies; i++) {
 		return ("amalgam");
 	}
 }
+
+return (undefined);

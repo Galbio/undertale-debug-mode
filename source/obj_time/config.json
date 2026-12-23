@@ -1,7 +1,8 @@
 {
-	"mode": "append",
-	"gml_Object_obj_time_Draw_0.gml": {
-		"mode": "replace"
-	},
-	"gml_Object_obj_time_Step_0.gml": {}
+	"mode": "replace",
+	"gml_Object_obj_time_Draw_0.gml": {},
+	"gml_Object_obj_time_Draw_64.gml": {},
+	"gml_Object_obj_time_Step_0.gml": {
+		"mode": "append"
+	}
 }

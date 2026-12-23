@@ -9,12 +9,12 @@ var enemy_lst = array_create(_upper_bound, false);
 var res_lst = darray();
 
 
-var anti_crash_instance = darray(obj_battlebg, obj_heart, obj_borderparent);
+var anti_crash_instance = darray(obj_battlebg, obj_heart, obj_borderparent, obj_sparebt);
 
 
 for (var _id = _lower_bound; _id <= _upper_bound; _id++)
 {
-	if (_id == 100 || _id == 101) {
+	if (_id == 100) {
 		continue;
 	}
 

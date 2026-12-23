@@ -1,4 +1,4 @@
-else if (control_check(2))
+else if (control_check_pressed(1))
 {
     if (writer.halt == 0)
     {
@@ -9,9 +9,4 @@ else if (control_check(2))
         }
     }
     control_clear(1);
-	with (obj_base_writer)
-	{
-		event_user(0);
-	}
 }
-if (global.facechange == 2)

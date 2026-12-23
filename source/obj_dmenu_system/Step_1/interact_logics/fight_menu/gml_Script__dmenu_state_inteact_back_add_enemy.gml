@@ -7,3 +7,4 @@ if (_new_id == -1) {
 }
 
 dfight_menu.enemies[_new_id] = _enemy;
+dfight_menu.enemies[dfight_menu.nb_enemies] = undefined;

@@ -34,6 +34,8 @@ if (scr_debug() && !dutils_reading_kb())
     }
     
     if (keyboard_check_pressed(ord("L"))) {
+		if (global.inbattle)
+			caster_free(global.batmusic);
         scr_load();
 	}
 
@@ -69,11 +71,21 @@ if (scr_debug() && !dutils_reading_kb())
 	var old_speed = global.fps_speed;
 	var new_speed = old_speed;
 
-    if (keyboard_check_pressed(ord("P")) && !keyboard_check(vk_alt))
+    if (keyboard_check_pressed(ord("P")))
     {
-		new_speed = 30;
-		if (old_speed == 30)
-			new_speed = 1;
+		if (!keyboard_check(vk_alt)) { // Time key
+			new_speed = 30;
+			if (old_speed == 30)
+				new_speed = 1;
+		}
+		else {
+			global.dpause_dialog = !global.dpause_dialog;
+
+			if (global.dpause_dialog)
+				scr_debug_print(dstr("Dialog autoskip disabled", "Autoskip des dialogues désactivé"));
+			else
+				scr_debug_print(dstr("Dialog autoskip enabled (default)", "Autoskip des dialogues activé (par défault)"));
+		}
     }
 
 	if (keyboard_check_pressed(192))

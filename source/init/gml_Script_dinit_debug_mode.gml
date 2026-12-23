@@ -6,7 +6,7 @@ global.debug_init = true;
 global.dlang = "en";
 global.dgodmode = 0;
 global.fps_speed = 30;
-global.dpause_dialog = 0;
+global.dpause_dialog = 1;
 global.dprint_errors = true;
 
 global.dmode_map = ds_map_create();
