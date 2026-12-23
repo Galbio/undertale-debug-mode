@@ -1,4 +1,4 @@
-<img src="https://github.com/user-attachments/assets/ac88831a-bccd-4507-ae9d-c50faf9420e7" width="500" alt="logo"/>
+<img src="https://github.com/user-attachments/assets/2f504b2d-5903-4e5c-a273-4f8451a1c9a8" width="500" alt="logo"/>
 
 Custom debug mode scripts to use with Undertale Mod Tool for Undertale.\
 Only works with paid version of the game.
