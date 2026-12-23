@@ -20,12 +20,16 @@ switch (sprite_id)
 	case "rarrow":
 		var _left = (sprite_id == "larrow");
 
-		var side_arrows_mult = darray(12, 5);
 		var _arrow_scale = 1.5;
 
 		spr = spr_pianoarrow;
-		dx += floor(mono_spacing / 2) + (2 * sin(timing / 10));
-		dy += side_arrows_mult[_left];
+		var siner = (2 * sin(timing / 10));
+		if (!_left)
+			dx += siner + 4;
+		else
+			dx -= siner + 5;
+
+		dy += 4;
 		xscale = _arrow_scale;
 		yscale = _arrow_scale;
 		spr_frame = (_left) ? 0 : 2;

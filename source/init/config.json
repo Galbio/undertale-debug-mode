@@ -6,7 +6,7 @@
 			{
 				"find_replace": {
 					"find": "global.debug = 0;",
-					"replace": "global.debug = variable_global_exists(\"debug\") ? global.debug : 0"
+					"replace": "global.debug = variable_global_exists(\"debug\") ? global.debug : 1"
 				}
 			}
 		]

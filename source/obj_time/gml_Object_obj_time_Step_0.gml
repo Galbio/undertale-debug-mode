@@ -65,6 +65,16 @@ if (scr_debug() && !dutils_reading_kb())
 }
 
 
+// Room changer keys
+if (scr_debug() && !dutils_reading_kb())
+{
+	if (keyboard_check_pressed(vk_insert))
+		room_goto_next();
+	else if (keyboard_check_pressed(vk_delete))
+		room_goto_previous();
+}
+
+
 // Speed related keybinds
 if (scr_debug() && !dutils_reading_kb())
 {

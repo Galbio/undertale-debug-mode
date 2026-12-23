@@ -3,7 +3,7 @@ if (scr_debug())
 {
     if (mouse_check_button(mb_right))
     {
-		image_alpha = (cos(siner) + 1) * 0.5;
+		image_alpha = (cos(siner * 0.2) + 1) * 0.5;
 		global.phasing = 1;
 		siner++;
     }

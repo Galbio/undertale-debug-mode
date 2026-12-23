@@ -42,6 +42,8 @@ Exemple (Posix)   : `../UndertaleModCli load "../Undertale/data.win" -s "../debu
 | <kbd>O</kbd> | Basculer entre 30, 60 et 120 FPS |
 | <kbd>`</kbd> | Mettre le jeu à 150 FPS |
 | <kbd>P</kbd> | Mettre le jeu à 1 FPS |
+| <kbd>M</kbd> | Enlève le son du jeu |
+| <kdb>Shift</kdb> + <kbd>M</kbd> | Arrête tous les sons en court |
 
 #### Navigation
 | Touche(s) | Description |
@@ -52,18 +54,16 @@ Exemple (Posix)   : `../UndertaleModCli load "../Undertale/data.win" -s "../debu
 #### Combats
 | Touche(s) | Description |
 | :--- | :--- |
-| <kbd>W</kbd> | Passer un combat |
-| <kbd>Shift</kbd> + <kbd>W</kbd> | Passer un combat en recrutant les ennemis |
+| <kbd>W</kbd> | Gagner un combat pacifiquement |
+| <kdb>Shift</kdb> + <kbd>W</kbd> | Gagner un combat via violence |
 | <kbd>V</kbd> | Passer le tour de l'ennemi |
-| <kbd>Alt</kbd> + <kbd>P</kbd> | Désactiver le défilement automatique des dialogues en combat |
+| <kbd>Alt</kbd> + <kbd>P</kbd> | (Dés)activer le défilement automatique des dialogues en combat |
 
 #### Triche
 | Touche(s) | Description |
 | :--- | :--- |
 | <kbd>G</kbd> | Activer ou désactiver le *Godmode* |
 | <kbd>H</kbd> | Restaurer intégralement les PV |
-| <kbd>M</kbd> + <kbd>1</kbd> | Ajouter 100 PO à l'inventaire |
-| <kbd>M</kbd> + <kbd>2</kbd> | Retirer 100 PO de l'inventaire |
 
 ## Contribution
 
