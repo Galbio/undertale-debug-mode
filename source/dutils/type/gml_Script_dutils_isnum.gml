@@ -1,6 +1,8 @@
-var str = argument0;
-var print_error = argument1;
-var is_unsigned = defarg(argument2, false, 2, argument_count);
+var argc = argument_count;
+
+var str = arg0;
+var print_error = defarg(argument1, false, 1, argc);
+var is_unsigned = defarg(argument2, false, 2, argc);
 
 var str_len = string_length(str);
 if (str_len == 0)
@@ -25,5 +27,4 @@ for (var i = 1; i <= str_len; i++) {
 		scr_derror_print("Error: '" + str + "' isn't a number because of '" + mychar + "'");
 	return (false);
 }
-
 return (true);

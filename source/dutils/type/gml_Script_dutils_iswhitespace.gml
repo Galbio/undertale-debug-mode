@@ -1,5 +1,5 @@
 var char = argument0;
-var print_error = argument1;
+var print_error = defarg(argument1, false, 1, argument_count);
 
 if (char == undefined)
 	return (false);
@@ -13,5 +13,4 @@ if (string_length(char) != 1) {
 var res = (char == " " || (char >= "\t" && char <= "\r"))
 if (!res && print_error)
 	scr_derror_print("Error: '" + char + "' is an invalid char");
-
-return (res);
+return (res);;

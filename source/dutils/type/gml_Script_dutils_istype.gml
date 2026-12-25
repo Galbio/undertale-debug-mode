@@ -1,6 +1,6 @@
 var variable = argument0;
 var type = argument1;
-var print_error = argument2;
+var print_error = defarg(argument2, false, 2, argument_count);
 
 switch (type) {
 	case "char":
@@ -27,5 +27,4 @@ switch (type) {
 	case "number":
 		return (dutils_isnum(variable, print_error));
 }
-
 return (false);
