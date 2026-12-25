@@ -1,4 +1,4 @@
-if (global.dpause_dialog)
+if (global.dpause_dialog && instance_exists(obj_base_writer))
 {
 	for (var i = 0; i < 3; i++) {
 		if (global.monster[i] == 0)
