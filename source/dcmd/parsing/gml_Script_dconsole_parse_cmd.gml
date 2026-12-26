@@ -48,7 +48,7 @@ if (cur_quote != "")
 
 scr_debug_print("Adding at argv[" + string(argv_index) + "] = " + cur_arg);
 if (string_char_at(cmd_str, string_length(cmd_str)) != " ")
-	argv[argv_index] = cur_arg;
+	argv[argv_index++] = cur_arg;
 
-argv[argv_index + 1] = undefined;
+argv[argv_index] = undefined;
 return (argv);
