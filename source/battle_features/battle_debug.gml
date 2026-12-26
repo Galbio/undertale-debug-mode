@@ -1,18 +1,20 @@
 if (scr_debug() && !dutils_reading_kb())
 {
-	if (keyboard_check_pressed(ord("E")))
+	if (dkeybind_pressed("escape_battle"))
 		scr_debug_runaway();
 
-	if (keyboard_check_pressed(ord("H")))
-		scr_debug_fullheal();
-
-    if (keyboard_check_pressed(ord("V")))
+    if (dkeybind_pressed("skip_turn"))
         scr_turn_skip();
         
-    if (keyboard_check_pressed(ord("W")))
+	if (dkeybind_pressed("end_fight"))
     {
-		var _kill = keyboard_check(vk_shift);
-        scr_wincombat(_kill);
+        scr_wincombat(false);
         scr_debug_print(dstr("Fight skipped", "Combat passé"));
     }
+
+	if (dkeybind_pressed("end_fight_kill"))
+	{
+        scr_wincombat(true);
+        scr_debug_print(dstr("Fight skipped", "Combat passé"));
+	}
 }

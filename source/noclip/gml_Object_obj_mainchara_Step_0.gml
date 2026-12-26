@@ -1,7 +1,6 @@
-global.phasing = 0;
 if (scr_debug())
 {
-    if (mouse_check_button(mb_right))
+    if (dkeybind_pressed("toggle_noclip"))
     {
 		image_alpha = (cos(siner * 0.2) + 1) * 0.5;
 		global.phasing = 1;

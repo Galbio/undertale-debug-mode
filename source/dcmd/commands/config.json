@@ -1,9 +1,10 @@
 {
-	"mode": "append",
-
 	"debug_saves": {},
-	"items": {},
 	"fights": {},
+	"ini": {},
+	"items": {},
+	"keybinds": {},
+	"recruit": {},
 	"reloading": {},
 	"variables": {}
 }

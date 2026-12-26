@@ -19,7 +19,6 @@ if (command == undefined) {
 	return (1);
 }
 
-scr_debug_print("DEBUG: launching argv " + string(argv));
 var flags = dcmd_get_argv_flags(argv);
 argv = dcmd_remove_argv_flags(argv);
 

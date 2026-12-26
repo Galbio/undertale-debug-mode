@@ -9,14 +9,12 @@ var arg_start_index = 1;
 
 var cur_quote = "";
 
-scr_debug_print("Starting parsing for " + string(cmd_str));
 for (var i = arg_start_index; i < cmd_len; i++)
 {
 	var char = string_char_at(cmd_str, i);
 	
 	if (char == " " && cur_quote == "")
 	{
-		scr_debug_print("Adding at argv[" + string(argv_index) + "] = " + cur_arg);
 		argv[argv_index++] = cur_arg;
 		while (char == " " && ++i < cmd_len)
 			char = string_char_at(cmd_str, i);
@@ -46,7 +44,6 @@ if (cur_quote != "")
 	return (undefined);
 }
 
-scr_debug_print("Adding at argv[" + string(argv_index) + "] = " + cur_arg);
 if (string_char_at(cmd_str, string_length(cmd_str)) != " ")
 	argv[argv_index++] = cur_arg;
 

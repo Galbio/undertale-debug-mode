@@ -1,6 +1,6 @@
 var argc = argument_count;
 
-var str = arg0;
+var str = argument0;
 var print_error = defarg(argument1, false, 1, argc);
 var is_unsigned = defarg(argument2, false, 2, argc);
 

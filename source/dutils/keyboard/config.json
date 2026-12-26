@@ -11,5 +11,7 @@
 	"gml_Script_dutils_set_kb_cursor.gml": {},
 	"gml_Script_dutils_set_kb_text.gml": {},
 	"gml_Script__dutils_set_key.gml": {},
-	"gml_Script_dutils_toggle_kb.gml": {}
+	"gml_Script_dutils_toggle_kb.gml": {},
+	"gml_Script_dutils_keycode_to_str.gml": {},
+	"gml_Script_dutils_str_to_keycode.gml": {}
 }

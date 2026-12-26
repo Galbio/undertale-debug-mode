@@ -1,0 +1,12 @@
+{
+	"gml_Script__dcmd_kb_apply_ind.gml": {},
+	"gml_Script__dcmd_kb_get_keystr.gml": {},
+	"gml_Script_dcmd_keybind_add.gml": {},
+	"gml_Script__dcmd_keybind_fill_node.gml": {},
+	"gml_Script__dcmd_keybind_get_arg_type.gml": {},
+	"gml_Script__dcmd_keybind_get_json_keynode.gml": {},
+	"gml_Script__dcmd_keybind_is_mouse_key.gml": {},
+	"gml_Script_dcmd_keybind_load_json.gml": {},
+	"gml_Script__dcmd_keybind_parse_keys.gml": {},
+	"gml_Script_dcmd_keybind_save.gml": {}
+}

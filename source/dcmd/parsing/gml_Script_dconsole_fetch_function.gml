@@ -113,6 +113,21 @@ switch (cmd)
 	case "fight":
 	case "battle":
 		return (dcmd_fight);
+
+
+	// Keybinds
+	case "add_keybind":
+	case "keybind_add":
+		return (dcmd_keybind_add);
+
+	case "save_keybind":
+	case "keybind_save":
+		return (dcmd_keybind_save);
+
+	case "load_keybind":
+	case "keybind_load":
+	case "keybind_load_json":
+		return (dcmd_keybind_load_json);
 }
 
 return (undefined);

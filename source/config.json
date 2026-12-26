@@ -1,19 +1,22 @@
 {
     "order": [
 		"register_objects",
-		"init",
-		"dr_func",
-        "scr_debug_print",
         "obj_debug_gui",
+        "scr_debug_print",
 		"dutils",
+		"obj_dkeyboard_system",
+		"dcmd",
+        "obj_dconsole_system",
+		"dkeybinds",
+        "init",
+        "obj_debug_xy",
+        "obj_debug_windows",
         "scr_debug_fullheal",
         "scr_turn_skip",
         "scr_dstr",
         "scr_debug",
         "debug_save",
-		"obj_dkeyboard_system",
-		"dcmd",
-		"obj_time",
+        "obj_time",
         "obj_overworldcontroller",
         "battle_features",
 		"remove_old_debugs",
@@ -21,7 +24,7 @@
         "noclip",
 		"obj_writer",
         "battle_dialog_pause",
-        "obj_dconsole_system",
+		"chapter_fixes",
         "obj_dmenu_system"
     ]
 }
