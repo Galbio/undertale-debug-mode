@@ -19,9 +19,9 @@ if (cate_id == undefined) {
 }
 
 cate_parent_btn.category = cate_id;
-ex(dmenu_set_bttype, cate_parent_btn, "category");
+script_execute(dmenu_set_bttype, cate_parent_btn, "category");
 
-var collapsed = ex(dmenu_category_collapsed, cate_id);
+var collapsed = script_execute(dmenu_category_collapsed, cate_id);
 cate_parent_btn.text += (!collapsed) ? " v" : " ^";
 
 if (collapsed)

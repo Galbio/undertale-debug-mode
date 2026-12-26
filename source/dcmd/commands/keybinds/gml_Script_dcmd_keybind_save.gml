@@ -14,9 +14,10 @@ if (argc == 2) {
 
 
 var keybinds = ds_map_find_value(global.dmode_keybinds, "all");
-var nb_keybinds = array_length(keybinds);
+var nb_keybinds = darray_length(keybinds);
 
-var file_output = "{\n";
+var newline = string_hash_to_newline("#");
+var file_output = "{" + newline;
 var indent = 1;
 for (var i = 0; i < nb_keybinds; i++) {
 	var keybind = keybinds[i];
@@ -25,7 +26,7 @@ for (var i = 0; i < nb_keybinds; i++) {
 	var keys = keybind[1];
 
 	file_output += _dcmd_kb_apply_ind(indent);
-	file_output += "\"" + k_id + "\": [\n";
+	file_output += '"' + k_id + '": [' + newline;
 
 	indent++;
 	var nb_keys = darray_length(keys);
@@ -35,13 +36,13 @@ for (var i = 0; i < nb_keybinds; i++) {
 		file_output += "[ ";
 
 		file_output += _dcmd_kb_get_keystr(keynode[0]) + ", ";
-		file_output += "\"" + string(keynode[1]) + "\", ";
-		file_output += "\"" + string(keynode[2]) + "\"";
+		file_output += '"' + string(keynode[1]) + '", ';
+		file_output += '"' + string(keynode[2]) + '"';
 
 		file_output += " ]";
 		if (j != (nb_keys - 1))
 			file_output += ",";
-		file_output += "\n";
+		file_output += newline;
 	}
 	indent--;
 
@@ -49,7 +50,7 @@ for (var i = 0; i < nb_keybinds; i++) {
 	file_output += "]";
 	if (i != (nb_keybinds - 1))
 		file_output += ",";
-	file_output += "\n";
+	file_output += newline;
 }
 file_output += "}";
 

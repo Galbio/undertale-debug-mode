@@ -42,14 +42,9 @@ if (scr_debug() && !dutils_reading_kb())
 	}
 
 	if (dkeybind_pressed("reload_room")) {
-	{
 		audio_stop_all();
 		global.interact = 0;
 		room_restart();
-	}
-
-	if (dkeybind_pressed("restart_game")) {
-		game_restart_true();
 	}
 
 	if (dkeybind_pressed("pause_dialogues")) {

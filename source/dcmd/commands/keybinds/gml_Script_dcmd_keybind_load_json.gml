@@ -10,6 +10,11 @@ if (!file_exists(json_file))
 	return (1);
 
 var json = json_decode(dutils_read_file(json_file));
+if (json == undefined) {
+	scr_derror_print("Error, malformated json '" + json_file + "'");
+	return (1);
+}
+
 var _key = ds_map_find_first(json);
 while (_key != undefined) {
 	var keynode_lst = ds_map_find_value(json, _key);

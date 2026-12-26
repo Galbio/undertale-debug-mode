@@ -8,7 +8,7 @@ var keybind_lst = darray(
 	darray(
 		"toggle_dconsole", "f5"
 	),
-	darray(,
+	darray(
 		"toggle_godmode", "G"
 	),
 	darray(
@@ -28,9 +28,6 @@ var keybind_lst = darray(
 
 	darray(
 		"reload_room", "R"
-	),
-	darray(
-		"restart_game", "backspace R"
 	),
 	darray(
 		"goto_next_room", "insert", "gameplay"
@@ -69,10 +66,6 @@ var keybind_lst = darray(
 	),
 	darray(
 		"pause_dialogues", "alt P"
-	),
-
-	darray(
-		"skip_device_contact", "backspace", "gameplay"
 	)
 );
 

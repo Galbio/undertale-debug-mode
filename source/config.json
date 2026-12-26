@@ -1,6 +1,7 @@
 {
     "order": [
 		"register_objects",
+		"dr_func",
         "obj_debug_gui",
         "scr_debug_print",
 		"dutils",
@@ -9,8 +10,6 @@
         "obj_dconsole_system",
 		"dkeybinds",
         "init",
-        "obj_debug_xy",
-        "obj_debug_windows",
         "scr_debug_fullheal",
         "scr_turn_skip",
         "scr_dstr",
@@ -24,7 +23,6 @@
         "noclip",
 		"obj_writer",
         "battle_dialog_pause",
-		"chapter_fixes",
         "obj_dmenu_system"
     ]
 }

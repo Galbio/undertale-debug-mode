@@ -1,4 +1,4 @@
-var json_file = defarg(argument0, "dmode_keys.json";
+var json_file = defarg(argument0, "dmode_keys.json", 0, argument_count);
 var mapname = "dmode_keybinds";
 
 if (variable_global_exists(mapname)) {
